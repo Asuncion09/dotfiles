@@ -4,7 +4,7 @@ My personal Linux dotfiles configuration v1.0
 
 A complete setup for a modern Linux development environment with:
 - **Window Managers**: Awesome, BSPWM, Openbox
-- **Terminal & Shell**: Kitty, Ghostty, Zsh with Oh My Zsh
+- **Terminal & Shell**: Kitty, Ghostty, Zsh (plain, no framework)
 - **Editor**: Neovim with LSP, DAP, Treesitter
 - **UI Enhancements**: Polybar, Starship, Picom compositor
 - **Customization**: Multiple themes for Awesome WM, custom fonts
@@ -13,9 +13,11 @@ A complete setup for a modern Linux development environment with:
 
 ## 📋 Prerequisites
 
-- Linux (tested on Arch-based distributions)
+- Linux (tested on Fedora / Arch-based distributions)
 - `git` and `curl` installed
-- `zsh` installed
+- `zsh` installed (plain zsh — **no** Oh My Zsh)
+- Zsh plugins: `zsh-autosuggestions` and `zsh-syntax-highlighting`
+  (`sudo dnf install zsh-autosuggestions zsh-syntax-highlighting`)
 - For Neovim setup: `nvim 0.9+`
 
 ## 🚀 Quick Installation
@@ -27,8 +29,8 @@ Run the automated installation script:
 ```
 
 This script will:
-1. Install Oh My Zsh with plugins
-2. Set up Zsh autosuggestions and syntax highlighting
+1. Check prerequisites and install the Zsh plugins
+2. Set up the shell, terminal and prompt configs
 3. Guide you through optional component installations
 
 Or follow the [Manual Installation](#manual-installation) section below.
@@ -52,36 +54,40 @@ dotfiles/
 
 ## 🔧 Manual Installation
 
-### Install Oh My Zsh
+### Install Zsh and Plugins (Fedora)
+
+No framework: `.zshrc` is plain zsh (completion via `compinit`, no Oh My Zsh).
+Just install zsh and the two plugins from the distro packages:
 
 ```bash
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"
+sudo dnf install zsh zsh-autosuggestions zsh-syntax-highlighting
 ```
 
-### Install Zsh Plugins
+They are sourced directly from the system paths at the bottom of `~/.zshrc`
+(syntax highlighting must stay last):
 
 ```bash
-# Autosuggestions
-git clone https://github.com/zsh-users/zsh-autosuggestions ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-autosuggestions
+ZSH_AUTOSUGGEST_STRATEGY=(history)
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
+[[ -r /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]] \
+  && source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
-# Syntax Highlighting
-git clone https://github.com/zsh-users/zsh-syntax-highlighting.git ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/zsh-syntax-highlighting
+# Always last
+[[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] \
+  && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 ```
 
-Update your `~/.zshrc`:
-```bash
-plugins=(
-    git
-    zsh-autosuggestions
-    zsh-syntax-highlighting
-)
-```
+Other distributions ship the same files under `/usr/share/...`
+(Arch: `pacman -S zsh-autosuggestions zsh-syntax-highlighting`).
 
 ### Install Configuration Files
 
 Create symbolic links in your home directory:
 
 ```bash
+# Shell
+ln -sf ~/dotfiles/.zshrc ~/.zshrc
+
 # Neovim
 ln -sf ~/dotfiles/nvim ~/.config/nvim
 
