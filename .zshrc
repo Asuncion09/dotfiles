@@ -6,7 +6,6 @@ path=(
   "$HOME/.opencode/bin"
   "$HOME/.local/bin"
   "$HOME/.cargo/bin"
-  "$PNPM_HOME"
   "$VOLTA_HOME/bin"
   $path
 )
@@ -17,11 +16,6 @@ if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
   eval "$(fnm env --shell zsh)"
 fi
-
-case ":$PATH:" in
-  ":$PNPM_HOME/bin:"*) ;;
-  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
-esac
 
 # ── Opciones ──
 setopt EXTENDED_GLOB AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_SILENT
