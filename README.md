@@ -41,6 +41,7 @@ dotfiles/
 ├── awesome/           # Awesome WM configs with multiple themes
 ├── bspwm/             # BSPWM window manager setup
 ├── openbox/           # Openbox WM with custom scripts
+├── kde-touchpad-lid-fix/ # Fix: touchpad apagado al cerrar la tapa (KDE Plasma)
 ├── fonts/             # Custom fonts (Iosevka, Azuki, etc.)
 ├── config.ghostty     # Ghostty terminal config
 ├── kitty.conf         # Kitty terminal config
@@ -123,6 +124,23 @@ Managed with Packer. Key plugins:
 - **Lualine**: Status line
 - **Bufferline**: Buffer management
 - **Nvim-tree**: File explorer
+
+## 🐧 KDE Plasma fixes
+
+Each fix lives in its own folder and is applied with a single command (no root).
+
+### Touchpad stays off after closing the lid
+
+On HP Pavilion laptops the firmware sends a "touchpad off" event when the lid
+closes; Plasma applies it and persists `Enabled=false` in `~/.config/kcminputrc`,
+so the touchpad stays dead after waking up. A user service re-enables it when the
+system resumes.
+
+```bash
+cd ~/Documents/dotfiles/kde-touchpad-lid-fix && ./install.sh
+```
+
+Details and uninstall: [kde-touchpad-lid-fix/README.md](kde-touchpad-lid-fix/README.md)
 
 ## 📝 Notes
 

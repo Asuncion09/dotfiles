@@ -1,0 +1,14 @@
+[Unit]
+Description=Reactiva el touchpad al volver de suspender (tapa abierta)
+Documentation=file:%h/.local/bin/touchpad-after-lid.sh
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/touchpad-after-lid.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
