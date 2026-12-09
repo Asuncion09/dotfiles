@@ -18,6 +18,11 @@ if [ -d "$FNM_PATH" ]; then
   eval "$(fnm env --shell zsh)"
 fi
 
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+
 # ── Opciones ──
 setopt EXTENDED_GLOB AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS PUSHD_SILENT
 setopt INTERACTIVE_COMMENTS COMPLETE_IN_WORD ALWAYS_TO_END
@@ -135,3 +140,11 @@ ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 
 # Added by Antigravity CLI installer
 export PATH="/home/daniel/.local/bin:$PATH"
+
+# pnpm
+export PNPM_HOME='/home/daniel/.local/share/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
