@@ -6,7 +6,6 @@ path=(
   "$HOME/.opencode/bin"
   "$HOME/.local/bin"
   "$HOME/.cargo/bin"
-  "$VOLTA_HOME/bin"
   $path
 )
 
