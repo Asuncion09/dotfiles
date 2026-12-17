@@ -107,6 +107,9 @@ if [[ -z $SSH_AUTH_SOCK ]]; then
 fi
 ssh-add -l > /dev/null 2>&1 || ssh-add ~/.ssh/id_ed25519 2> /dev/null
 
+export SSH_ASKPASS=/usr/bin/ksshaskpass
+export SSH_ASKPASS_REQUIRE=prefer
+
 # ── Starship (init cacheado) ──
 if (( $+commands[starship] )); then
   _starship_cache="${XDG_CACHE_HOME:-$HOME/.cache}/starship-init.zsh"
@@ -127,8 +130,6 @@ ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 # Siempre al final
 [[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] \
   && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-
 
 
 # Added by Antigravity CLI installer
