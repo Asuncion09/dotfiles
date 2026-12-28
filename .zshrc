@@ -100,15 +100,21 @@ alias gl='git pull'
 alias gp='git push'
 alias glog='git log --oneline --decorate --graph'
 
-# ── ssh-agent: uno por sesión ──
-if [[ -z $SSH_AUTH_SOCK ]]; then
-  export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/tmp}/ssh-agent.sock"
-  [[ -S $SSH_AUTH_SOCK ]] || ssh-agent -a "$SSH_AUTH_SOCK" > /dev/null
-fi
-ssh-add -l > /dev/null 2>&1 || ssh-add ~/.ssh/id_ed25519 2> /dev/null
-
+# ── ssh-agent ──
 export SSH_ASKPASS=/usr/bin/ksshaskpass
 export SSH_ASKPASS_REQUIRE=prefer
+
+ssh-add -l > /dev/null 2>&1
+if (( $? == 2 )); then
+  # no hay agente accesible (variable vacía o socket muerto)
+  export SSH_AUTH_SOCK="${XDG_RUNTIME_DIR:-/tmp}/ssh-agent.sock"
+  ssh-add -l > /dev/null 2>&1
+  if (( $? == 2 )); then
+    rm -f "$SSH_AUTH_SOCK"
+    ssh-agent -a "$SSH_AUTH_SOCK" > /dev/null
+  fi
+fi
+ssh-add -l > /dev/null 2>&1 || ssh-add ~/.ssh/id_ed25519 2> /dev/null
 
 # ── Starship (init cacheado) ──
 if (( $+commands[starship] )); then
