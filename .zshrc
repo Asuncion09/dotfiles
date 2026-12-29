@@ -137,6 +137,8 @@ ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=20
 [[ -r /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]] \
   && source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+ZSH_HIGHLIGHT_STYLES[comment]='fg=#7a7a7a'
+
 
 # Added by Antigravity CLI installer
 export PATH="/home/daniel/.local/bin:$PATH"
@@ -148,3 +150,10 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+# bun completions
+[ -s "/home/daniel/.bun/_bun" ] && source "/home/daniel/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
